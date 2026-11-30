@@ -114,6 +114,19 @@ Family Preview links carrying a saved trip ID verify the same trip ownership
 before displaying local notes.
 Progress, next stops, map placeholders, and Family Preview remain mock displays.
 
+## Passenger location debug panel
+
+An owned, saved active trip starts a browser location watcher after its status is
+validated. Location permission is controlled by the browser; denial does not
+prevent ending the trip. Production requires HTTPS; localhost also works.
+The temporary Active Trip panel shows coordinates, accuracy and update time.
+Coordinates stay in component memory and are not saved or shared.
+
+Watching stops on navigation, completion or a hidden page. Returning to the page
+rechecks the saved trip before watching again. While visible, trip status is
+checked every 30 seconds so completion elsewhere also stops capture. This is
+foreground capture only; Family Preview still uses mock data.
+
 ## Important
 
 - Don't commit `.env.local`, keys, or passwords.

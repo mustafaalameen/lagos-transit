@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { clearTripDetails } from "@/data/tripDetails";
 import ConfirmationModal from "@/components/ConfirmationModal";
 import { completeTrip } from "@/lib/supabase/trips";
+import { useActiveTripLocation } from "@/components/TripGuard";
 
 export default function EndTripButton({ routeId, origin, destination, tripId }: {
   routeId: string;
@@ -18,6 +19,7 @@ export default function EndTripButton({ routeId, origin, destination, tripId }: 
   const [pending, setPending] = useState(false);
   const [saved, setSaved] = useState(false);
   const submitting = useRef(false);
+  const location = useActiveTripLocation();
 
   async function endTrip() {
     if (!tripId || submitting.current) return;
@@ -28,6 +30,7 @@ export default function EndTripButton({ routeId, origin, destination, tripId }: 
     try {
       if (!saved) {
         await completeTrip(tripId, routeId);
+        if (location?.tripId === tripId) location.stop();
         setSaved(true);
       }
       if (!clearTripDetails(routeId, tripId)) {

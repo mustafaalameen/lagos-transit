@@ -3,6 +3,7 @@ import { ArrowLeft, BusFront } from "lucide-react";
 import ActiveTripPanel from "@/components/ActiveTripPanel";
 import EndTripButton from "@/components/EndTripButton";
 import TripGuard from "@/components/TripGuard";
+import GeolocationDebugPanel from "@/components/GeolocationDebugPanel";
 import { savedRoutes } from "@/data/routes";
 import { mockJourneys } from "@/data/journeys";
 
@@ -36,7 +37,8 @@ export default async function ActiveTrip({ searchParams }: {
           <ActiveTripPanel key={route.id} journey={journey} />
           <Link href={`/trip/family?route=${encodeURIComponent(route.id)}${tripId ? `&trip=${encodeURIComponent(tripId)}` : ""}`} className="mt-5 block rounded-xl border border-brand px-4 py-3 text-center text-sm font-semibold text-brand hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2">Preview Family View</Link>
           <EndTripButton routeId={route.id} origin={route.origin} destination={route.destination} tripId={tripId} />
-          <p className="mt-5 text-xs leading-relaxed text-slate-500">All journey information is mock data. Progress and updates are fixed examples, with no live tracking.</p>
+          <GeolocationDebugPanel />
+          <p className="mt-5 text-xs leading-relaxed text-slate-500">Journey progress and updates are fixed mock examples. The temporary location panel uses only this browser’s location.</p>
         </section>
       </div>
     </main>
